@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "ALAQSYBA",
+  "short_name": "ALAQSYBA",
+  "description": "Your own learning platform",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF5EC",
+  "theme_color": "#361F19",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

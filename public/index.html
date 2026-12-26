@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALAQSYBA</title>
+<meta name="description" content="Your own learning platform: upload books, slides and lectures and learn them from zero.">
+<meta name="theme-color" content="#361F19">
+<link rel="icon" href="/icons/alaqsyba.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header id="top" hidden>
+  <a class="brand" href="#home"><img src="/img/logo-gold.webp" srcset="/img/logo-gold.webp 1x, /img/logo-gold@2x.webp 2x" width="120" height="20" alt="ALAQSYBA"></a>
+  <button class="btn gh sm" id="menu" aria-controls="side" aria-expanded="false">Menu</button>
+</header>
+<div id="app" hidden>
+  <aside id="side" aria-label="Main navigation">
+    <a class="brand" href="#home"><img src="/img/logo-gold.webp" srcset="/img/logo-gold.webp 1x, /img/logo-gold@2x.webp 2x" width="120" height="20" alt="ALAQSYBA"></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot"><a href="#settings-ai" style="color:inherit;text-decoration:none">AI status</a><div class="ai-dots" id="aiDots"></div></div>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+<script src="/vendor/katex/katex.min.js" defer></script>
+<script src="/vendor/mathjs/math.js" defer></script>
+<script src="/js/core.js" defer></script>
+<script src="/js/stats.js" defer></script>
+<script src="/js/app.js" defer></script>
+<script src="/js/tools.js" defer></script>
+</body>
+</html>

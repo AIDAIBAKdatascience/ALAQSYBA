@@ -1,0 +1,37 @@
+import os, tempfile, time
+from playwright.sync_api import sync_playwright
+B='http://127.0.0.1:3100'
+HERE=os.path.dirname(os.path.abspath(__file__))
+SHOTS=os.path.join(tempfile.gettempdir(),'lumen-shots'); os.makedirs(SHOTS,exist_ok=True)
+errs=[]
+with sync_playwright() as p:
+    br=p.chromium.launch(); pg=br.new_context(viewport={'width':1400,'height':900},bypass_csp=True).new_page()
+    pg.on('pageerror', lambda e: errs.append('PAGEERR '+str(e)))
+    pg.on('console', lambda m: m.type=='error' and errs.append('CONSOLE '+m.text))
+    pg.goto(B); pg.wait_for_selector('#af'); pg.screenshot(path=os.path.join(SHOTS,'01auth.png'))
+    pg.fill('#ae','demo@example.com'); pg.fill('#an','Demo'); pg.fill('#ap','longpassword1'); pg.click('#af button')
+    pg.wait_for_selector('.home-h'); time.sleep(.5); pg.screenshot(path=os.path.join(SHOTS,'02home.png'))
+    pg.goto(B+'/#library'); pg.wait_for_selector('.dz')
+    pg.set_input_files('.dz input', [os.path.join(HERE,'notes.md'),os.path.join(HERE,'t.pdf')])
+    pg.wait_for_function("[...document.querySelectorAll('#lt .pill')].filter(x=>x.textContent=='ready').length>=2", timeout=30000)
+    pg.screenshot(path=os.path.join(SHOTS,'03lib.png'))
+    pg.click('#lt a >> nth=0'); pg.wait_for_selector('.rc'); pg.screenshot(path=os.path.join(SHOTS,'04reader.png'))
+    pg.goto(B+'/#courses'); pg.click('[data-a=new] >> nth=0'); pg.wait_for_selector('.ncl')
+    pg.check('.ncl input >> nth=0'); pg.click('.modal [data-v="1"]')
+    pg.wait_for_function("location.hash.startsWith('#course-')", timeout=30000); pg.wait_for_selector('.lr'); time.sleep(.3); pg.screenshot(path=os.path.join(SHOTS,'05course.png'))
+    pg.click('.lr a >> nth=0'); pg.wait_for_selector('#s-idea', timeout=30000); time.sleep(1); pg.screenshot(path=os.path.join(SHOTS,'06lesson.png'), full_page=True)
+    pg.click('.chk .opt >> nth=0'); pg.click('.chk .qb .btn >> nth=0'); time.sleep(.5)
+    pg.click('.acts .chip >> nth=0'); pg.wait_for_selector('.msg.ai .md', timeout=15000); time.sleep(.5); pg.screenshot(path=os.path.join(SHOTS,'07tutor.png'))
+    pg.click('.seg a >> text=Practice'); pg.wait_for_selector('.pq button'); pg.click('.pq button'); pg.wait_for_selector('.qc', timeout=15000)
+    pg.fill('.qc input','2'); pg.click('.qc .qb .btn'); time.sleep(.6); pg.screenshot(path=os.path.join(SHOTS,'08practice.png'))
+    pg.goto(B+'/#exams'); pg.wait_for_selector('#qgo'); pg.click('#qgo'); pg.wait_for_selector('.qlist .qc', timeout=15000); pg.click('[data-a=sub] >> nth=0'); pg.wait_for_selector('.rep', timeout=15000); time.sleep(.6); pg.screenshot(path=os.path.join(SHOTS,'09exam.png'))
+    for r in ['review','map','notes','tutor','mistakes','flashcards','settings-ai','usage','data','tools']:
+        pg.goto(B+'/#'+r); time.sleep(1.0); pg.screenshot(path=os.path.join(SHOTS,f'10{r}.png'))
+    pg.goto(B+'/#calculus'); time.sleep(1); pg.screenshot(path=os.path.join(SHOTS,'11calc.png'), full_page=True)
+    pg.goto(B+'/#stats'); time.sleep(1); pg.screenshot(path=os.path.join(SHOTS,'12stats.png'))
+    pg.click('[data-tab="1"]'); time.sleep(.5); pg.screenshot(path=os.path.join(SHOTS,'12clt.png'))
+    pg.goto(B+'/#econometrics'); pg.click('[data-a=demo]'); pg.click('[data-a=run]'); time.sleep(.6); pg.screenshot(path=os.path.join(SHOTS,'13econ.png'), full_page=True)
+    pg.goto(B+'/#video'); pg.fill('#vt','What is a residual?'); pg.click('[data-a=make]'); pg.wait_for_selector('.stage', timeout=15000); time.sleep(.6); pg.screenshot(path=os.path.join(SHOTS,'14video.png'))
+    pg.set_viewport_size({'width':390,'height':844}); pg.goto(B+'/#home'); time.sleep(.8); pg.screenshot(path=os.path.join(SHOTS,'15mobile.png'))
+    br.close()
+print('\n'.join(errs) or 'no errors'); print('screenshots:',SHOTS)

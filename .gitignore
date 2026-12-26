@@ -1,0 +1,29 @@
+# Installed components
+node_modules/
+
+# Personal data: database, uploaded files, encryption key, daily backups
+data/
+backups/
+*.db
+*.db-shm
+*.db-wal
+secret.key
+*.key
+*.pem
+
+# Settings with API keys
+.env
+.env.*
+!.env.example
+
+# Private design sources and photos (the app uses the prepared pictures in public/img)
+design/
+photos/
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

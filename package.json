@@ -1,0 +1,31 @@
+{
+  "name": "alaqsyba",
+  "version": "1.0.0",
+  "description": "ALAQSYBA: a self-hosted AI learning platform. Upload books, slides and lectures; get courses, practice, exams and a tutor.",
+  "main": "server/index.js",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "start": "node server/index.js",
+    "demo": "node test/demo-server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/lora": "^6.0.0",
+    "@fontsource/source-sans-3": "^6.0.0",
+    "express": "^4.22.3",
+    "jszip": "^3.10.2",
+    "katex": "^0.16.9",
+    "mathjs": "^12.4.2",
+    "mermaid": "^10.9.1",
+    "multer": "^2.5.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^3.11.174"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  }
+}
