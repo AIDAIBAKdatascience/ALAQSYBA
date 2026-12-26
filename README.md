@@ -1,4 +1,4 @@
-<p align="center"><img src="public/img/logo.png" width="420" alt="ALAQSYBA"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="public/img/logo-gold.png"><img src="public/img/logo.png" width="420" alt="ALAQSYBA"></picture></p>
 
 <p align="center"><b>Your own AI learning platform. Upload a textbook, slides or a lecture, and get a course built from it.</b></p>
 
